@@ -20,17 +20,17 @@ c&=\sqrt{a^2+b^2}
 
 # ∑ 数学公式与公式挖空
 
-在 Markji 里写数学、物理、化学公式，只要记住**一个套子**：
+在墨墨记忆卡里写数学、物理、化学公式，只要记住**一个套子**：
 
 ```text
 [E##这里写公式内容]
 ```
 
-Markji 底层用 **[KaTeX](https://katex.org/docs/support_table.html)** 渲染公式。记住：**千万不要再用 `$` 或 `$$` 包公式**，直接放进 `[E##...]` 就行！
+墨墨记忆卡底层用 **[KaTeX](https://katex.org/docs/support_table.html)** 渲染公式。记住：**千万不要再用 `$` 或 `$$` 包公式**，直接放进 `[E##...]` 就行！
 
 ## 1. 行内公式
 
-最新的 Markji 版本已经支持把 `[E##...]` 直接插在句子中间，前后可以正常继续写中文：
+最新的墨墨记忆卡版本已经支持把 `[E##...]` 直接插在句子中间，前后可以正常继续写中文：
 
 <CardPreview
   title="例子 1：句子里穿插行内公式"
@@ -71,7 +71,7 @@ Markji 底层用 **[KaTeX](https://katex.org/docs/support_table.html)** 渲染�
 - ✅ 正确（`E` 包着 `F`）：`[E##k=[F#1#\frac{\Delta y}{\Delta x}]]`
 - ❌ 错误（`F` 包着 `E`）：`[F#1#[E##\frac{\Delta y}{\Delta x}]]`
 
-如果个别旧版本客户端显示异常，请先把 Markji 升级到最新版本；早期社区常用的临时替代法是在公式里把要背的地方写成 `???` 再把答案写在背面（见 [topic 470](https://markji.discourse.group/t/topic/470)）。
+如果个别旧版本客户端显示异常，请先把墨墨记忆卡升级到最新版本；早期社区常用的临时替代法是在公式里把要背的地方写成 `???` 再把答案写在背面（见 [topic 470](https://markji.discourse.group/t/topic/470)）。
 :::
 
 ## 4. 常用符号速查

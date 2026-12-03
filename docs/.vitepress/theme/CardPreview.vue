@@ -45,7 +45,7 @@ function resetPreview() {
   choiceSubmitted.value = {}
 }
 
-// 将 Markji 语法按答案线 --- 切分为多个揭示阶段
+// 将墨墨记忆卡语法按答案线 --- 切分为多个揭示阶段
 const sections = computed(() => {
   const lines = props.code.trim().split('\n')
   const parts = []
@@ -352,11 +352,11 @@ function getOptionState(block, optIdx, opt) {
     <div class="mk-demo-grid">
       <!-- 左侧：写法代码 -->
       <div class="mk-pane mk-code-pane">
-        <div class="mk-pane-label">📝 Markji 语法源码（网页端切到右上角「⇄ 语法模式」后直接粘贴）</div>
+        <div class="mk-pane-label">📝 墨墨记忆卡语法源码（网页端切到右上角「⇄ 语法模式」后直接粘贴）</div>
         <pre class="mk-code-pre"><code>{{ code.trim() }}</code></pre>
       </div>
 
-      <!-- 右侧：模拟 Markji 卡片效果 -->
+      <!-- 右侧：模拟墨墨记忆卡卡片效果 -->
       <div class="mk-pane mk-preview-pane">
         <div class="mk-pane-label">📱 卡片实际效果（可点击交互）</div>
         <div class="mk-card-surface">

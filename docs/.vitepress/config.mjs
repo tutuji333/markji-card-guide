@@ -3,8 +3,8 @@ import { defineConfig } from 'vitepress'
 export default defineConfig({
   base: '/markji-card-guide/',
   lang: 'zh-CN',
-  title: 'Markji 制卡指南',
-  description: '写给普通用户的墨墨记忆卡（Markji）制卡教程：看懂就上手、例子可直接点、模板一键抄',
+  title: '墨墨记忆卡制卡指南',
+  description: '写给普通用户的墨墨记忆卡制卡教程：看懂就上手、例子可直接点、模板一键抄',
   cleanUrls: true,
   lastUpdated: false,
 
@@ -14,7 +14,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'Markji 制卡指南',
+    siteTitle: '墨墨记忆卡制卡指南',
 
     nav: [
       { text: '新手上手', link: '/guide/getting-started', activeMatch: '/guide/' },
@@ -110,7 +110,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: '墨墨记忆卡（Markji）制卡实用指南 · 左侧看写法，右侧直接点效果',
+      message: '墨墨记忆卡制卡实用指南 · 左侧看写法，右侧直接点效果',
       copyright: '内容整理自官方文档与社区实测样本 · 更新至 2026-11-12'
     }
   }
