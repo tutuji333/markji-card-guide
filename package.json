@@ -1,0 +1,14 @@
+{
+  "name": "markji-card-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "墨墨记忆卡（Markji）制卡指南 — 基于 VitePress 重构的结构化制卡文档",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

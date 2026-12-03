@@ -1,0 +1,7 @@
+node_modules
+.pnpm-store
+pnpm-lock.yaml
+docs/.vitepress/cache
+docs/.vitepress/dist
+.DS_Store
+*.log
