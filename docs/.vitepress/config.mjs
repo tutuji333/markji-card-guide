@@ -76,6 +76,30 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: {
+          options: {
+            tokenize: (text) => {
+              if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })
+                const tokens = []
+                for (const { segment, isWordLike } of segmenter.segment(text)) {
+                  if (isWordLike) tokens.push(segment.toLowerCase())
+                }
+                return tokens
+              }
+              return text.toLowerCase().split(/[\s\-_.,，。、：:；;！？!?()（）[\]【】/]+/).filter(Boolean)
+            }
+          },
+          searchOptions: {
+            fuzzy: 0.1,
+            prefix: true,
+            boost: {
+              title: 8,
+              titles: 5,
+              text: 1
+            }
+          }
+        },
         translations: {
           button: {
             buttonText: '搜索教程或例子',
