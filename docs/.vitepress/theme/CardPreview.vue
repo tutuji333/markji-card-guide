@@ -123,11 +123,32 @@ function parseBlockLines(lines, sIdx) {
       continue
     }
 
-    // 独立公式块
-    if (line.startsWith('[E##') && line.endsWith(']') && !line.slice(4, -1).includes(']')) {
-      blocks.push({ type: 'formula', expr: line.slice(4, -1) })
-      i++
-      continue
+    // 独立公式块（支持单行和多行 [E##\begin{aligned} ... \end{aligned}]）
+    if (line.startsWith('[E##')) {
+      if (line.endsWith(']') && !line.slice(4, -1).includes(']')) {
+        blocks.push({ type: 'formula', expr: line.slice(4, -1) })
+        i++
+        continue
+      }
+      // 多行公式块
+      const formulaLines = [line.slice(4)]
+      let j = i + 1
+      let closed = false
+      while (j < lines.length) {
+        const cur = lines[j]
+        if (cur.trim().endsWith(']')) {
+          formulaLines.push(cur.slice(0, cur.lastIndexOf(']')))
+          closed = true
+          break
+        }
+        formulaLines.push(cur)
+        j++
+      }
+      if (closed) {
+        blocks.push({ type: 'formula', expr: formulaLines.join('\n') })
+        i = j + 1
+        continue
+      }
     }
 
     // 段落标签 [P#params#content]
@@ -302,9 +323,24 @@ function prettyMath(raw) {
     .replace(/\\rightarrow/g, '→')
     .replace(/\\xrightarrow\{([^}]+)\}/g, '—[$1]→')
     .replace(/\\begin\{aligned\}|\\end\{aligned\}/g, '')
-    .replace(/&=/g, '=')
-    .replace(/\\\\/g, ' ; ')
-    .trim()
+    .replace(/&=/g, ' = ')
+    .replace(/\\\\/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .join('\n')
+}
+
+function revealNextStage() {
+  revealedStage.value++
+  // 展开答案时，同步把当前卡片里的选择题标记为已揭晓，高亮正确答案
+  const nextSubmitted = { ...choiceSubmitted.value }
+  for (const blocks of sections.value) {
+    for (const b of blocks) {
+      if (b.type === 'choice') nextSubmitted[b.id] = true
+    }
+  }
+  choiceSubmitted.value = nextSubmitted
 }
 
 function toggleOption(block, optIdx) {
@@ -333,7 +369,7 @@ function getOptionState(block, optIdx, opt) {
   const submitted = !!choiceSubmitted.value[block.id]
   if (!submitted) return chosen ? 'selected' : ''
   if (opt.correct && chosen) return 'correct'
-  if (opt.correct && !chosen) return 'missed'
+  if (opt.correct && !chosen) return 'correct-reveal'
   if (!opt.correct && chosen) return 'wrong'
   return ''
 }
@@ -478,6 +514,11 @@ function getOptionState(block, optIdx, opt) {
                           </span>
                         </template>
                       </span>
+                      <span v-if="choiceSubmitted[block.id] && opt.correct" class="mk-opt-badge ok">✓ 正确答案</span>
+                      <span
+                        v-else-if="choiceSubmitted[block.id] && !opt.correct && (selectedChoices[block.id] || []).includes(oIdx)"
+                        class="mk-opt-badge err"
+                      >✕ 选错了</span>
                     </button>
                   </div>
                   <button
@@ -495,7 +536,7 @@ function getOptionState(block, optIdx, opt) {
           <button
             v-if="revealedStage < sections.length - 1"
             class="mk-reveal-btn"
-            @click="revealedStage++"
+            @click="revealNextStage"
           >
             点此显示答案{{ sections.length > 2 ? `（第 ${revealedStage + 1} 层）` : '' }}
           </button>
@@ -738,11 +779,13 @@ function getOptionState(block, optIdx, opt) {
 .mk-block-math {
   font-family: 'Cambria Math', 'Times New Roman', serif;
   font-size: 16px;
+  line-height: 1.8;
   text-align: center;
   padding: 10px 12px;
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
+  white-space: pre-line;
 }
 
 .mk-gallery {
@@ -865,7 +908,8 @@ function getOptionState(block, optIdx, opt) {
   background: var(--vp-c-brand-soft);
 }
 
-.mk-option.correct {
+.mk-option.correct,
+.mk-option.correct-reveal {
   border-color: #16a34a;
   background: rgba(22, 163, 74, 0.12);
   color: #15803d;
@@ -877,9 +921,26 @@ function getOptionState(block, optIdx, opt) {
   color: #b91c1c;
 }
 
-.mk-option.missed {
-  border-color: #16a34a;
-  border-style: dashed;
+.mk-opt-text {
+  flex: 1;
+}
+
+.mk-opt-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.mk-opt-badge.ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.mk-opt-badge.err {
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .mk-opt-letter {

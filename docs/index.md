@@ -2,8 +2,8 @@
 layout: home
 
 hero:
-  name: 墨墨记忆卡制卡指南
-  text: 看一眼就会的制卡说明书
+  name: 墨墨记忆卡
+  text: 看一眼就会的制卡指南
   tagline: 不用死背语法！每个技巧都配真实学习例子和可点击卡片预览，复制改字就能用
   image:
     src: /logo.svg
