@@ -59,6 +59,16 @@
   vertical-align: 1px;
 }
 
+@media (min-width: 960px) {
+  .VPNavBarTitle a.title {
+    font-size: 15px;
+  }
+
+  .VPNavBarTitle a.title .nav-badge {
+    padding: 1px 7px;
+  }
+}
+
 @media (max-width: 767px) {
   .VPNavBarTitle a.title .nav-badge {
     display: none;
