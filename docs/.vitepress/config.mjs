@@ -1,9 +1,18 @@
 import { defineConfig } from 'vitepress'
+import { fileURLToPath } from 'node:url'
+
+const guideTitle = '墨墨记忆卡 · 人类制卡指南'
 
 export default defineConfig({
   base: '/markji-card-guide/',
   lang: 'zh-CN',
-  title: '墨墨记忆卡制卡指南',
+  title: guideTitle,
+  vite: {
+    resolve: {
+      // Keep the home link and the two source links as siblings, not nested links.
+      alias: [{ find: /^\.\/VPNavBarTitle\.vue$/, replacement: fileURLToPath(new URL('./theme/GuideBrand.vue', import.meta.url)) }]
+    }
+  },
   description: '写给普通用户的墨墨记忆卡制卡教程：看懂就上手、例子可直接点、模板一键抄',
   cleanUrls: true,
   lastUpdated: false,
@@ -14,7 +23,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: '墨墨记忆卡制卡指南',
+    siteTitle: guideTitle,
 
     nav: [
       { text: '新手上手', link: '/guide/getting-started', activeMatch: '/guide/' },
