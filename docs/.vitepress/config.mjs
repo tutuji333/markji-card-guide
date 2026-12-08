@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress'
-import { fileURLToPath } from 'node:url'
 
 const guideTitle = '墨墨记忆卡 · 人类制卡指南'
 
@@ -7,12 +6,6 @@ export default defineConfig({
   base: '/markji-card-guide/',
   lang: 'zh-CN',
   title: guideTitle,
-  vite: {
-    resolve: {
-      // Keep the home link and the two source links as siblings, not nested links.
-      alias: [{ find: /^\.\/VPNavBarTitle\.vue$/, replacement: fileURLToPath(new URL('./theme/GuideBrand.vue', import.meta.url)) }]
-    }
-  },
   description: '写给普通用户的墨墨记忆卡制卡教程：看懂就上手、例子可直接点、模板一键抄',
   cleanUrls: true,
   lastUpdated: false,
@@ -23,7 +16,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: guideTitle,
+    siteTitle: '墨墨记忆卡<span class="nav-badge">人类制卡指南</span>',
 
     nav: [
       { text: '新手上手', link: '/guide/getting-started', activeMatch: '/guide/' },
@@ -73,6 +66,17 @@ export default defineConfig({
           { text: '🔌 OpenAPI 写卡规范', link: '/templates/openapi-and-ai' },
           { text: '🚨 18 个常见报错排查', link: '/reference/common-errors' },
           { text: '✅ 批量发布前自查清单', link: '/reference/checklist' }
+        ]
+      },
+      {
+        text: '关键参考来源',
+        collapsed: true,
+        items: [
+          {
+            text: '📄 AI 制卡注意文档',
+            link: 'https://tutuji333.github.io/markji-faq/questions/content/card-syntax-guide/'
+          },
+          { text: '🔌 墨墨开放 API 文档', link: 'https://open.maimemo.com/#/' }
         ]
       }
     ],
@@ -144,7 +148,10 @@ export default defineConfig({
 
     footer: {
       message: '墨墨记忆卡制卡实用指南 · 左侧看写法，右侧直接点效果',
-      copyright: '内容整理自官方文档与社区实测样本 · 更新至 2026-11-12'
+      copyright:
+        '内容整理自官方文档与社区实测样本 · 更新至 2026-11-12 · ' +
+        '<a href="https://tutuji333.github.io/markji-faq/questions/content/card-syntax-guide/" target="_blank" rel="noreferrer">AI 制卡注意文档</a> / ' +
+        '<a href="https://open.maimemo.com/#/" target="_blank" rel="noreferrer">墨墨开放 API</a>'
     }
   }
 })

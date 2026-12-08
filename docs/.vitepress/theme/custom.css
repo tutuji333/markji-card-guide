@@ -38,3 +38,41 @@
   margin-right: 6px;
   accent-color: var(--vp-c-brand-1);
 }
+
+/* 导航栏品牌名与副标题徽标 */
+.VPNavBarTitle a.title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.VPNavBarTitle a.title .nav-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  vertical-align: 1px;
+}
+
+@media (max-width: 767px) {
+  .VPNavBarTitle a.title .nav-badge {
+    display: none;
+  }
+}
+
+/* 页脚参考来源 */
+.VPFooter a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.VPFooter a:hover {
+  border-bottom-color: var(--vp-c-brand-1) !important;
+}
